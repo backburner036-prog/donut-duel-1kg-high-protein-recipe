@@ -1,7 +1,7 @@
 // Donut Duel: The 1 kg High-Protein Recipe
 // Writes one complete donut recipe to /output/entry.txt.
-// Deterministic: no network, no randomness, no timestamps, no file reads.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Deterministic: no network, no randomness, no timestamps.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const recipe = `1 kg High-Protein Donuts: 24 pillowy rings
 
@@ -18,3 +18,15 @@ Tips: keep oil at 170-175C and never crowd the pan, so donuts stay crisp, not gr
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", recipe, "utf8");
+
+// Post-write validation: read the entry back and assert it is intact.
+const written = readFileSync("/output/entry.txt", "utf8");
+const length = [...written].length;
+if (length < 1 || length > 1000) {
+  console.error(`entry.txt length ${length} is outside the 1-1000 character limit`);
+  process.exit(1);
+}
+if (written.trim().length === 0) {
+  console.error("entry.txt is blank or whitespace-only");
+  process.exit(1);
+}
