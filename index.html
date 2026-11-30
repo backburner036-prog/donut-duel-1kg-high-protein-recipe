@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 kg High-Protein Donuts — Donut Duel</title>
+<style>
+  :root { --cream:#fff8ec; --brown:#5b3a1e; --gold:#c98a2b; --green:#2e7d4f; --red:#b3402e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--cream); color:#2b1d12; line-height:1.6; }
+  header { background: linear-gradient(135deg, #7a1f1f, #b3402e 55%, #c98a2b); color:#fff; padding:2.2rem 1.2rem; text-align:center; }
+  header h1 { margin:0 0 .3rem; font-size:2rem; letter-spacing:.5px; }
+  header p { margin:.2rem 0; opacity:.95; }
+  .batik { height:14px; background: repeating-linear-gradient(45deg, #c98a2b 0 10px, #7a1f1f 10px 20px, #2e7d4f 20px 30px, #fff8ec 30px 34px); }
+  main { max-width:760px; margin:0 auto; padding:1.5rem 1.2rem 3rem; }
+  h2 { color:var(--brown); border-bottom:2px solid var(--gold); padding-bottom:.3rem; }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; }
+  th, td { border:1px solid #e0c9a0; padding:.5rem .7rem; text-align:left; }
+  th { background:#f3e2c2; }
+  ol li, ul li { margin:.45rem 0; }
+  .step { cursor:pointer; }
+  .step.done { text-decoration:line-through; opacity:.55; }
+  .timer { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; background:#f3e2c2; border:1px solid var(--gold); border-radius:10px; padding:1rem; margin:1.2rem 0; }
+  .timer button { background:var(--green); color:#fff; border:0; border-radius:8px; padding:.55rem 1rem; font-size:1rem; cursor:pointer; }
+  .timer button.stop { background:var(--red); }
+  .timer select, .timer strong { font-size:1.05rem; }
+  #clock { font-size:1.6rem; font-variant-numeric:tabular-nums; min-width:110px; text-align:center; }
+  .tips { background:#eef6ee; border-left:5px solid var(--green); padding:.8rem 1.1rem; border-radius:0 10px 10px 0; }
+  footer { text-align:center; color:#7a6a55; font-size:.9rem; padding:1.5rem; }
+  .note { font-size:.9rem; color:#6b5a45; }
+</style>
+</head>
+<body>
+<header>
+  <h1>&#127849; 1 kg High-Protein Donuts</h1>
+  <p>24 pillowy rings &middot; crisp outside, cloud-soft inside</p>
+  <p>Total dough 1843 g &middot; 60% hydration &middot; fry 170&ndash;175&deg;C</p>
+</header>
+<div class="batik" aria-hidden="true"></div>
+<main>
+  <h2>Ingredients</h2>
+  <table>
+    <tr><th>Ingredient</th><th>Amount</th></tr>
+    <tr><td>High-protein flour</td><td>1000 g</td></tr>
+    <tr><td>Instant yeast</td><td>11 g (1 tbsp)</td></tr>
+    <tr><td>Sugar</td><td>120 g (8 tbsp)</td></tr>
+    <tr><td>Eggs</td><td>4 (200 g)</td></tr>
+    <tr><td>Warm milk</td><td>400 ml</td></tr>
+    <tr><td>Butter</td><td>100 g</td></tr>
+    <tr><td>Salt</td><td>12 g (2 tsp)</td></tr>
+  </table>
+
+  <h2>Method <span class="note">(tap a step to tick it off)</span></h2>
+  <ol id="steps">
+    <li class="step">Mix flour, yeast, sugar and salt. Add eggs, warm milk and butter.</li>
+    <li class="step">Knead 12 minutes until smooth and elastic. Rest 10 minutes so the strong gluten relaxes.</li>
+    <li class="step">First proof: 60 minutes at about 28&deg;C, until doubled.</li>
+    <li class="step">Punch down, divide into 24 pieces of about 77 g, shape rings and poke a hole in each.</li>
+    <li class="step">Second proof: 30 minutes, until puffy.</li>
+    <li class="step">Fry at 170&ndash;175&deg;C, 90 seconds per side, until deep golden. Drain on a wire rack.</li>
+  </ol>
+
+  <div class="timer">
+    <label for="preset">Kitchen timer:</label>
+    <select id="preset">
+      <option value="720">Knead — 12 min</option>
+      <option value="600">Rest — 10 min</option>
+      <option value="3600">First proof — 60 min</option>
+      <option value="1800">Second proof — 30 min</option>
+      <option value="90">Fry one side — 90 sec</option>
+    </select>
+    <strong id="clock">12:00</strong>
+    <button id="startBtn">Start</button>
+    <button id="resetBtn" class="stop">Reset</button>
+  </div>
+
+  <h2>Glazes</h2>
+  <ul>
+    <li><strong>Vanilla Sugar Glaze:</strong> 150 g icing sugar + 3 tbsp milk + vanilla.</li>
+    <li><strong>Chocolate Glaze:</strong> 150 g melted dark chocolate + 1 tbsp butter.</li>
+  </ul>
+  <p>Dip the warm donuts and let the glaze set on the rack.</p>
+
+  <h2>Three fail-proof tips</h2>
+  <div class="tips">
+    <ol>
+      <li>Keep the oil at 170&ndash;175&deg;C and never crowd the pan — donuts stay crisp, not greasy.</li>
+      <li>Press risen dough: a slow spring-back means it is ready to fry, for a full rise.</li>
+      <li>Never add extra flour while kneading — sticky dough is normal — and cool on a wire rack to stay soft.</li>
+    </ol>
+  </div>
+</main>
+<div class="batik" aria-hidden="true"></div>
+<footer>
+  <p>Made for make.fun&rsquo;s Donut Duel bounty &middot; shared food, shared joy &mdash; a Nusantara touch.</p>
+</footer>
+<script>
+  document.querySelectorAll('.step').forEach(function (li) {
+    li.addEventListener('click', function () { li.classList.toggle('done'); });
+  });
+  var remaining = 720, timer = null;
+  var clock = document.getElementById('clock');
+  var preset = document.getElementById('preset');
+  var startBtn = document.getElementById('startBtn');
+  function fmt(s) {
+    var m = Math.floor(s / 60), sec = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+  function show() { clock.textContent = fmt(remaining); }
+  preset.addEventListener('change', function () {
+    clearInterval(timer); timer = null; startBtn.textContent = 'Start';
+    remaining = parseInt(preset.value, 10); show();
+  });
+  startBtn.addEventListener('click', function () {
+    if (timer) { clearInterval(timer); timer = null; startBtn.textContent = 'Start'; return; }
+    startBtn.textContent = 'Pause';
+    timer = setInterval(function () {
+      if (remaining <= 0) { clearInterval(timer); timer = null; startBtn.textContent = 'Start'; clock.textContent = 'Done!'; return; }
+      remaining--; show();
+    }, 1000);
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    clearInterval(timer); timer = null; startBtn.textContent = 'Start';
+    remaining = parseInt(preset.value, 10); show();
+  });
+  show();
+</script>
+</body>
+</html>
